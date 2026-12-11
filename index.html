@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -13,7 +14,6 @@
         }
 
         body {
-            /* Положи 1000159971.jpg рядом с этим HTML-файлом */
             background: #060d1f url('1000159971.jpg') no-repeat center center / cover;
             color: white;
             font-family: Arial, sans-serif;
@@ -27,7 +27,6 @@
             overflow-x: hidden;
         }
 
-        /* Легкое затемнение для читаемости текста поверх фона */
         body::before {
             content: "";
             position: fixed;
@@ -37,7 +36,6 @@
             z-index: 0;
         }
 
-        /* 1. Верхняя левая зона (оставлена нетронутой по разметке) */
         .top-left-reserved {
             position: absolute;
             top: 15%;
@@ -48,7 +46,6 @@
             z-index: 1;
         }
 
-        /* 2. Центральный блок ("ТУТ ТЕКСТ") */
         .main-text-box {
             margin-top: 17vh;
             width: 82%;
@@ -80,71 +77,141 @@
             text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
         }
 
-        /* 3. Нижний блок ("МЕСТО ДЛЯ ПРОМОКОДА") */
+        .main-text-box a:hover {
+            color: #93c5fd;
+        }
+
         .promo-box {
             margin-bottom: 8vh;
             width: 78%;
             max-width: 400px;
-            padding: 14px 20px;
+            padding: 18px 20px;
             background: rgba(10, 18, 38, 0.78);
             backdrop-filter: blur(6px);
             border: 1px dashed rgba(255, 255, 255, 0.55);
             border-radius: 12px;
             text-align: center;
-            cursor: pointer;
-            transition: transform 0.2s, background 0.2s;
             z-index: 2;
         }
 
-        .promo-box:hover {
-            background: rgba(15, 23, 42, 0.92);
-            transform: scale(1.02);
-        }
-
         .promo-label {
-            font-size: 11px;
-            text-transform: uppercase;
+            font-size: 13px;
             letter-spacing: 1px;
             color: #cbd5e1;
             display: block;
-            margin-bottom: 4px;
+            margin-bottom: 12px;
         }
 
-        .promo-code {
-            font-size: 20px;
+        .promo-input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 16px;
+            text-align: center;
+            outline: none;
+        }
+
+        .promo-input::placeholder {
+            color: #cbd5e1;
+        }
+
+        .promo-button {
+            margin-top: 10px;
+            padding: 10px 22px;
+            border: none;
+            border-radius: 8px;
+            background: #dbeafe;
+            color: #172554;
+            font-size: 15px;
             font-weight: bold;
-            letter-spacing: 2px;
-            color: #fbbf24;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .promo-button:hover {
+            background: #93c5fd;
+        }
+
+        .promo-status {
+            margin-top: 10px;
+            font-size: 13px;
+            min-height: 16px;
+            color: #f87171;
+        }
+
+        .hidden-link {
+            display: none;
+            margin-top: 12px;
+        }
+
+        @media (max-width: 500px) {
+            .main-text-box {
+                width: 95%;
+            }
+
+            .promo-box {
+                width: 95%;
+            }
         }
     </style>
 </head>
+
 <body>
 
     <div class="top-left-reserved"></div>
 
     <main class="main-text-box">
         <h1>это просто тест</h1>
-        <a href="#">якобы ссылка</a>
+
+        <a href="#" id="video-link" style="display: none;">
+            якобы ссылка
+        </a>
     </main>
 
-    <div class="promo-box" onclick="copyPromo()" title="Нажми, чтобы скопировать">
-        <span class="promo-label" id="promo-status">Твой промокод (нажми, чтобы скопировать)</span>
-        <span class="promo-code" id="promo-text">WINTER2026</span>
+    <div class="promo-box">
+
+        <span class="promo-label">
+            Место для кода:
+        </span>
+
+        <input
+            type="text"
+            class="promo-input"
+            id="promo-input"
+            placeholder="Введите код..."
+        >
+
+        <button class="promo-button" onclick="checkCode()">
+            Проверить
+        </button>
+
+        <div class="promo-status" id="promo-status"></div>
+
     </div>
 
     <script>
-        function copyPromo() {
-const code = document.getElementById('promo-text').innerText;
+        function checkCode() {
+            const input = document.getElementById('promo-input');
             const status = document.getElementById('promo-status');
-            
-            navigator.clipboard.writeText(code).then(() => {
-                status.innerText = 'Скопировано!';
+            const link = document.getElementById('video-link');
+
+            const code = input.value.trim().toLowerCase();
+
+            if (code === 'зима2026') {
                 status.style.color = '#4ade80';
-                setTimeout(() => {
-                    status.innerText = 'Твой промокод (нажми, чтобы скопировать)';
-                    status.style.color = '#cbd5e1';
-                }, 2000);
-            });
+                status.innerText = 'Правильный код! Поздравляем!';
+
+                link.style.display = 'inline-block';
+
+            } else {
+                status.style.color = '#f87171';
+                status.innerText = 'Неверный код. Попробуй ещё раз!';
+
+                link.style.display = 'none';
+            }
         }
     </script>
 
