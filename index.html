@@ -75,7 +75,7 @@ h1 {
 }
 .paper {
   color: var(--ink); text-align: left; padding: clamp(25px, 6vw, 48px);
-  background: #f8f8f4 url("assets/letter-paper.jpg") center / cover;
+  background: #f8f8f4 url("letter-paper.jpg") center / cover;
   border: 1px solid rgba(255,255,255,.6);
   box-shadow: 0 18px 50px #0007;
   min-height: 360px; position: relative;
@@ -152,21 +152,21 @@ h1 {
     <h1>Самый обычный зимний вечер…</h1>
     <p class="lead">За окном тихо падает снег. Ничего необычного.<br>По крайней мере, так кажется.</p>
     <button class="envelope-button" id="openEnvelope" aria-label="Открыть письмо">
-      <img src="assets/envelope-closed.png" alt="Закрытый красно-зелёный конверт">
+      <img src="envelope-closed.png" alt="Закрытый красно-зелёный конверт">
     </button>
     <div class="hint">Кажется, это письмо адресовано вам. Нажмите на конверт.</div>
   </section>
 
   <section class="screen hidden" id="letterScreen">
     <div class="letter-wrap">
-      <img class="open-envelope" src="assets/envelope-open.jpg" alt="Открытый праздничный конверт">
+      <img class="open-envelope" src="envelope-open.jpg" alt="Открытый праздничный конверт">
       <article class="paper">
         <div class="paper-content">
           <h2>Срочно нужна помощь!</h2>
           <p>Здравствуйте!</p>
           <p>Это письмо вам отправляет помощник Деда Мороза. У меня тут небольшая неприятность: Дедушка поручил мне доставить вам особенное видеопоздравление, но перед этим дал ещё несколько заданий.</p>
           <p>А заданий оказалось больше, чем свободного времени у эльфа перед Новым годом! Не могли бы вы помочь мне с ними?</p>
-<p>Всего будет пять небольших испытаний. За каждое выполненное задание я буду открывать вам всё большую часть секретного ключа. А когда справимся со всем — вы сможете открыть видеопоздравление.</p>
+          <p>Всего будет пять небольших испытаний. За каждое выполненное задание я буду открывать вам всё большую часть секретного ключа. А когда справимся со всем — вы сможете открыть видеопоздравление.</p>
           <p class="signature">Заранее благодарю!<br>Ваш помощник Деда Мороза 🎅</p>
           <button class="action" id="accept">Принять поручение</button>
         </div>
@@ -205,7 +205,6 @@ h1 {
         </div>
         <div class="feedback" id="finalFeedback" aria-live="polite"></div>
         <a class="video-link hidden" id="videoLink" href="https://www.youtube.com/" target="_blank" rel="noopener">Посмотреть видеопоздравление</a>
-        <p class="small-note">Перед публикацией замени ссылку YouTube в коде на ссылку своего видео.</p>
       </div>
     </div>
   </section>
@@ -249,6 +248,7 @@ const jokesWrong = [
 ];
 let current = 0;
 let solved = false;
+
 const screens = ["intro","letterScreen","taskScreen","finalScreen"];
 function showScreen(id) {
   screens.forEach(s => document.getElementById(s).classList.toggle("hidden", s !== id));
@@ -256,9 +256,9 @@ function showScreen(id) {
 function renderTask() {
   solved = false;
   const t = tasks[current];
-  document.getElementById("taskCounter").textContent = Задание ${current+1} из ${tasks.length};
-  document.getElementById("progressText").textContent = ${current} из ${tasks.length} выполнено;
-  document.getElementById("progressFill").style.width = ${current/tasks.length*100}%;
+  document.getElementById("taskCounter").textContent = `Задание ${current+1} из ${tasks.length}`;
+  document.getElementById("progressText").textContent = `${current} из ${tasks.length} выполнено`;
+  document.getElementById("progressFill").style.width = `${current/tasks.length*100}%`;
   document.getElementById("question").innerHTML = t.question;
   document.getElementById("answer").value = "";
   document.getElementById("answer").disabled = false;
@@ -286,8 +286,8 @@ function checkAnswer() {
   document.getElementById("fragment").textContent = fragment;
   document.getElementById("fragment").classList.remove("hidden");
   document.getElementById("keyCaption").classList.remove("hidden");
-  document.getElementById("progressText").textContent = ${current+1} из ${tasks.length} выполнено;
-  document.getElementById("progressFill").style.width = ${(current+1)/tasks.length*100}%;
+  document.getElementById("progressText").textContent = `${current+1} из ${tasks.length} выполнено`;
+  document.getElementById("progressFill").style.width = `${(current+1)/tasks.length*100}%`;
   document.getElementById("next").textContent = current === tasks.length-1 ? "Получить полный ключ" : "Следующее задание";
   document.getElementById("next").classList.remove("hidden");
 }
@@ -320,7 +320,7 @@ document.getElementById("keyInput").addEventListener("keydown", e => {
 const snow = document.getElementById("snow");
 for (let i=0; i<34; i++) {
   const f = document.createElement("span");
-f.className = "flake";
+  f.className = "flake";
   f.textContent = "❄";
   f.style.left = Math.random()*100 + "%";
   f.style.fontSize = (8 + Math.random()*13) + "px";
