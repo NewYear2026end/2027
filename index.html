@@ -1,333 +1,646 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#0b1d34">
 <title>Письмо от помощника Деда Мороза</title>
+
 <style>
-:root {
-  --gold: #f4d28a;
-  --blue: #b9d9f5;
-  --ink: #243047;
+* {
+    box-sizing: border-box;
 }
-* { box-sizing: border-box; }
-html, body { margin: 0; min-height: 100%; }
+
 body {
-  min-height: 100vh;
-  color: #f7faff;
-  font-family: Georgia, "Times New Roman", serif;
-  background:
-    radial-gradient(ellipse at 50% 10%, rgba(91,145,190,.34), transparent 52%),
-    linear-gradient(180deg, #183957 0%, #0b2038 55%, #071425 100%);
-  overflow-x: hidden;
+    margin: 0;
+    min-height: 100vh;
+    font-family: Georgia, "Times New Roman", serif;
+    color: #fff;
+    background: #071425 url("1000159971.jpg") center center / cover fixed no-repeat;
+    overflow-x: hidden;
 }
+
 body::before {
-  content: "";
-  position: fixed; inset: 0; pointer-events: none; opacity: .3;
-  background-image: radial-gradient(#fff 1px, transparent 1.5px);
-  background-size: 43px 43px;
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: rgba(3, 15, 30, .35);
+    pointer-events: none;
+    z-index: 0;
 }
-.snow { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 1; }
-.flake {
-  position: absolute; top: -20px; color: #fff; opacity: .78;
-  animation: snowfall linear infinite;
+
+.snow {
+    position: fixed;
+    top: -20px;
+    color: white;
+    pointer-events: none;
+    z-index: 10;
+    animation: snowfall linear infinite;
+    text-shadow: 0 0 5px white;
 }
+
 @keyframes snowfall {
-  to { transform: translate3d(35px, 110vh, 0) rotate(300deg); }
+    to {
+        transform: translateY(110vh) translateX(30px);
+    }
 }
+
 main {
-  position: relative; z-index: 2; min-height: 100vh;
-  display: flex; align-items: center; justify-content: center;
-  padding: 34px 16px 46px;
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px 15px;
 }
-.screen { width: min(100%, 760px); text-align: center; }
-.hidden { display: none !important; }
+
+.screen {
+    width: 100%;
+    max-width: 650px;
+    text-align: center;
+    animation: appear .5s ease;
+}
+
+.hidden {
+    display: none !important;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
 .eyebrow {
-  color: var(--gold); font: 12px Arial, sans-serif;
-  text-transform: uppercase; letter-spacing: .19em;
+    color: #c9e6ff;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-size: 12px;
+    margin-bottom: 15px;
 }
+
 h1 {
-  margin: 12px 0; font-size: clamp(27px, 5vw, 43px);
-  font-weight: normal; text-shadow: 0 3px 18px #0008;
+    font-size: clamp(28px, 6vw, 43px);
+    margin: 10px 0 18px;
+    text-shadow: 0 3px 15px rgba(0,0,0,.4);
 }
-.lead { color: #d9e8f5; font-size: clamp(15px, 2.5vw, 18px); line-height: 1.6; }
+
+.lead {
+    font-size: 18px;
+    line-height: 1.65;
+    color: #edf6ff;
+}
+
 .envelope-button {
-  display: block; width: min(76vw, 270px); margin: 26px auto 8px;
-  padding: 0; border: 0; background: transparent; cursor: pointer;
-  filter: drop-shadow(0 16px 18px #0008);
-  animation: envelopeDrop 1.15s cubic-bezier(.2,.8,.25,1) .5s both;
-  transition: transform .2s;
+    display: block;
+    margin: 35px auto 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    transition: transform .3s;
 }
-.envelope-button:hover { transform: translateY(-5px) scale(1.035); }
-.envelope-button img { width: 100%; display: block; }
-@keyframes envelopeDrop {
-  0% { opacity: 0; transform: translateY(-75vh) rotate(-12deg) scale(.8); }
-  75% { opacity: 1; transform: translateY(10px) rotate(3deg); }
-  100% { opacity: 1; transform: translateY(0) rotate(0); }
+
+.envelope-button:hover {
+    transform: scale(1.06) rotate(-2deg);
 }
-.hint { color: #d1dfed; font: 13px Arial, sans-serif; margin-top: 12px; }
-.letter-wrap { width: min(100%, 660px); margin: 0 auto; animation: appear .65s both; }
+
+.envelope-button img {
+    width: min(270px, 75vw);
+    filter: drop-shadow(0 15px 20px rgba(0,0,0,.4));
+}
+
+.letter-wrap {
+    position: relative;
+    margin: 25px auto;
+    max-width: 550px;
+}
+
 .open-envelope {
-  width: min(72vw, 340px); max-height: 260px; object-fit: contain;
-  display: block; margin: 0 auto -22px; position: relative; z-index: 2;
-  filter: drop-shadow(0 10px 12px #0004);
+    width: min(300px, 75vw);
+    filter: drop-shadow(0 10px 15px rgba(0,0,0,.35));
 }
+
 .paper {
-  color: var(--ink); text-align: left; padding: clamp(25px, 6vw, 48px);
-  background: #f8f8f4 url("1000159978.jpg") center / cover;
-  border: 1px solid rgba(255,255,255,.6);
-  box-shadow: 0 18px 50px #0007;
-  min-height: 360px; position: relative;
+    background: #f8f8f4 url("1000159978.jpg") center / cover;
+    color: #263445;
+    padding: 35px 28px;
+    border-radius: 4px;
+    box-shadow: 0 15px 40px rgba(0,0,0,.35);
+    text-align: left;
+    line-height: 1.7;
+    font-size: 17px;
 }
-.paper::before {
-  content: ""; position: absolute; inset: 0;
-  background: rgba(255,255,250,.82); pointer-events: none;
+
+.paper h2 {
+    text-align: center;
+    margin-top: 0;
 }
-.paper-content { position: relative; z-index: 1; }
-.paper h2 { text-align: center; font-size: clamp(23px,4vw,31px); margin: 0 0 20px; }
-.paper p { font-size: clamp(15px,2.3vw,18px); line-height: 1.65; margin: 0 0 13px; }
-.signature { text-align: right; font-style: italic; margin-top: 22px !important; }
+
 .action {
-  display: inline-block; border: 0; border-radius: 999px; padding: 13px 25px;
-  color: #17243a; background: linear-gradient(135deg,#ffe6a8,#e7bd69);
-  font: bold 15px Arial,sans-serif; cursor: pointer; box-shadow: 0 7px 18px #0003;
-  transition: transform .18s, filter .18s;
+    border: 1px solid rgba(255,255,255,.5);
+    border-radius: 30px;
+    padding: 14px 28px;
+    background: linear-gradient(135deg, #d9edff, #a9d2f3);
+    color: #142b43;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: .2s;
 }
-.action:hover { transform: translateY(-2px); filter: brightness(1.05); }
-.paper .action { display: block; margin: 22px auto 0; }
+
+.action:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0,0,0,.25);
+}
+
 .task-card {
-  width: min(100%, 610px); margin: 0 auto; padding: clamp(22px,5vw,38px);
-  border: 1px solid #ffffff35; border-radius: 22px;
-  background: linear-gradient(145deg,rgba(14,34,57,.94),rgba(8,22,39,.92));
-  box-shadow: 0 20px 50px #0005; text-align: center;
+    background: rgba(8, 27, 48, .88);
+    border: 1px solid rgba(210,235,255,.3);
+    border-radius: 20px;
+    padding: 30px 25px;
+    box-shadow: 0 15px 45px rgba(0,0,0,.3);
+    backdrop-filter: blur(8px);
 }
-.progress-row {
-  display: flex; justify-content: space-between; gap: 10px;
-  color: #d5e5f4; font: 13px Arial,sans-serif; margin-bottom: 10px;
+
+.progress-text {
+    color: #c9e6ff;
+    font-size: 14px;
+    margin-bottom: 10px;
 }
-.progress-track { height: 7px; background: #ffffff20; border-radius: 10px; overflow: hidden; margin-bottom: 25px; }
-.progress-fill { height: 100%; width: 0; background: linear-gradient(90deg,#9cc9ef,#f4d28a); transition: width .4s; }
-.task-title { color: var(--gold); font: 12px Arial,sans-serif; letter-spacing: .16em; text-transform: uppercase; }
-.task-question { font-size: clamp(20px,4vw,27px); line-height: 1.5; margin: 18px 0 23px; }
-.equation { font-size: clamp(27px,6vw,38px); line-height: 1.8; letter-spacing: .06em; }
-.answer-row { display: flex; gap: 9px; max-width: 390px; margin: 0 auto; }
-.answer-row input, .key-input {
-  min-width: 0; flex: 1; padding: 13px 15px; border-radius: 11px;
-  border: 1px solid #ffffff55; background: #f7fbff; color: #17243a;
-  font: 17px Arial,sans-serif; text-align: center;
+
+.progress {
+    height: 7px;
+    background: rgba(255,255,255,.2);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 25px;
 }
-.answer-row .action { white-space: nowrap; padding-inline: 19px; }
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: #a9d9ff;
+    transition: width .4s;
+}
+
+.question {
+    font-size: 21px;
+    line-height: 1.6;
+    margin: 20px 0;
+}
+
+.task-input {
+    width: 100%;
+    max-width: 400px;
+    padding: 14px 17px;
+    border-radius: 12px;
+    border: 1px solid #aacbe8;
+    font-size: 17px;
+    outline: none;
+    text-align: center;
+}
+
+.task-input:focus {
+    border-color: #fff;
+    box-shadow: 0 0 0 3px rgba(169,217,255,.2);
+}
+
 .feedback {
-  min-height: 30px; margin: 18px 0 0; color: #f8dda4;
-  font: 15px Arial,sans-serif; line-height: 1.5;
+    min-height: 55px;
+    margin-top: 18px;
+    line-height: 1.5;
+    color: #d7edff;
 }
+
 .key-fragment {
-  margin: 18px auto 0; padding: 13px 15px; border-radius: 12px;
-  background: #ffffff12; border: 1px dashed #f4d28a88;
-  color: var(--gold); font: bold 22px "Courier New", monospace;
-  letter-spacing: .2em; word-break: break-all;
+    font-size: 25px;
+    letter-spacing: 5px;
+    color: #d5ecff;
+    background: rgba(255,255,255,.1);
+    padding: 15px;
+    border-radius: 12px;
+    margin: 20px 0;
+    overflow-wrap: anywhere;
 }
-.key-caption { color: #c9d9e8; font: 12px Arial,sans-serif; margin-top: 7px; }
-.final-card { width:min(100%,620px); margin:0 auto; }
-.final-card .task-card { margin-bottom: 18px; }
-.key-input { width: min(100%,360px); flex: initial; letter-spacing:.15em; text-transform:uppercase; }
-.final-row { display:flex; flex-wrap:wrap; gap:9px; justify-content:center; margin-top:15px; }
-.video-link { display:inline-block; margin-top:18px; color:#17243a; background:var(--gold); text-decoration:none; font:bold 15px Arial,sans-serif; padding:14px 22px; border-radius:999px; }
-.small-note { color:#d3e1ee; font:12px Arial,sans-serif; margin-top:14px; line-height:1.5; }
-@keyframes appear { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
-@media (max-width:480px) {
-  main { padding: 25px 12px 35px; }
-  .answer-row { flex-direction: column; }
-  .answer-row .action { width:100%; }
-  .paper { min-height: 0; }
+
+.video-link {
+    display: inline-block;
+    margin-top: 20px;
+}
+
+.video-box {
+    width: 100%;
+    margin-top: 20px;
+    border-radius: 15px;
+    overflow: hidden;
+    background: #000;
+}
+
+.video-box video {
+    display: block;
+    width: 100%;
+    max-height: 65vh;
+    background: #000;
+}
+
+@media (max-width: 480px) {
+    .paper {
+        padding: 25px 20px;
+        font-size: 16px;
+    }
+
+    .task-card {
+        padding: 25px 18px;
+    }
+
+    .question {
+        font-size: 19px;
+    }
 }
 </style>
 </head>
+
 <body>
-<div class="snow" id="snow"></div>
+
 <main>
-  <section class="screen" id="intro">
-    <div class="eyebrow">Зимний вечер</div>
-    <h1>Самый обычный зимний вечер…</h1>
-    <p class="lead">За окном тихо падает снег. Ничего необычного.<br>По крайней мере, так кажется.</p>
-    <button class="envelope-button" id="openEnvelope" aria-label="Открыть письмо">
-      <img src="1796997916018.png" alt="Закрытый красно-зелёный конверт">
-    </button>
-    <div class="hint">Кажется, это письмо адресовано вам. Нажмите на конверт.</div>
-  </section>
 
-  <section class="screen hidden" id="letterScreen">
-    <div class="letter-wrap">
-      <img class="open-envelope" src="1000159981.jpg" alt="Открытый праздничный конверт">
-      <article class="paper">
-        <div class="paper-content">
-          <h2>Срочно нужна помощь!</h2>
-          <p>Здравствуйте!</p>
-          <p>Это письмо вам отправляет помощник Деда Мороза. У меня тут небольшая неприятность: Дедушка поручил мне доставить вам особенное видеопоздравление, но перед этим дал ещё несколько заданий.</p>
-          <p>А заданий оказалось больше, чем свободного времени у эльфа перед Новым годом! Не могли бы вы помочь мне с ними?</p>
-          <p>Всего будет пять небольших испытаний. За каждое выполненное задание я буду открывать вам всё большую часть секретного ключа. А когда справимся со всем — вы сможете открыть видеопоздравление.</p>
-          <p class="signature">Заранее благодарю!<br>Ваш помощник Деда Мороза 🎅</p>
-          <button class="action" id="accept">Принять поручение</button>
+    <!-- ВСТУПЛЕНИЕ -->
+    <section class="screen" id="intro">
+        <div class="eyebrow">Зимний вечер</div>
+        <h1>Самый обычный зимний вечер…</h1>
+        <p class="lead">
+            За окном тихо падает снег. Ничего необычного.<br>
+            По крайней мере, так кажется.
+        </p>
+
+        <button class="envelope-button" id="openEnvelope">
+            <img src="1796997916018.png" alt="Закрытый конверт">
+        </button>
+
+        <p class="lead">Кажется, кто-то оставил письмо…</p>
+    </section>
+
+    <!-- ПИСЬМО -->
+    <section class="screen hidden" id="letterScreen">
+        <div class="eyebrow">Необычная находка</div>
+        <h1>Письмо для вас</h1>
+
+        <div class="letter-wrap">
+            <img class="open-envelope"
+                 src="1000159981.jpg"
+                 alt="Открытый конверт">
+
+            <div class="paper">
+                <h2>Здравствуйте!</h2>
+
+                <p>
+                    Если вы читаете это письмо, значит, оно наконец-то
+                    добралось до нужного человека!
+                </p>
+
+                <p>
+                    Меня зовут помощник Деда Мороза. И у меня небольшая
+                    проблема: перед Новым годом накопилось столько дел,
+                    что я совершенно не успеваю!
+                </p>
+
+                <p>
+                    Поэтому мне нужна ваша помощь. Выполните пять небольших
+                    заданий, и я передам вам кое-что особенное.
+                </p>
+
+                <p>
+                    Обещаю, ничего сверхъестественного. Хотя… загадывать
+                    не буду.
+                </p>
+
+                <p style="text-align:right">
+                    С уважением,<br>
+                    помощник Деда Мороза 🎄
+                </p>
+            </div>
         </div>
-      </article>
-    </div>
-  </section>
 
-  <section class="screen hidden" id="taskScreen">
-    <div class="task-card">
-      <div class="progress-row"><span id="taskCounter">Задание 1 из 5</span><span id="progressText">0 из 5 выполнено</span></div>
-      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
-      <div class="task-title">Поручение помощника Деда Мороза</div>
-      <div class="task-question" id="question"></div>
-      <div class="answer-row">
-        <input id="answer" type="text" autocomplete="off" placeholder="Твой ответ">
-        <button class="action" id="check">Ответить</button>
-      </div>
-      <div class="feedback" id="feedback" aria-live="polite"></div>
-      <div class="key-fragment hidden" id="fragment"></div>
-      <div class="key-caption hidden" id="keyCaption">Текущая часть секретного ключа</div>
-      <button class="action hidden" id="next" style="margin-top:18px">Следующее задание</button>
-    </div>
-  </section>
+        <button class="action" id="accept">
+            Принять поручение
+        </button>
+    </section>
 
-  <section class="screen hidden" id="finalScreen">
-    <div class="final-card">
-      <div class="task-card">
-        <div class="eyebrow">Все поручения выполнены!</div>
-        <h1>Вот это команда! 🎄</h1>
-        <p class="lead">Выручили меня! Дед Мороз будет доволен. Как и обещал, держите полный секретный ключ:</p>
-        <div class="key-fragment" id="fullKey">WINTER2027</div>
-        <p class="small-note">Введите ключ ниже, чтобы открыть видеопоздравление.</p>
-        <div class="final-row">
-          <input class="key-input" id="keyInput" placeholder="Секретный ключ" autocomplete="off">
-          <button class="action" id="unlock">Открыть видео</button>
+    <!-- ЗАДАНИЯ -->
+    <section class="screen hidden" id="taskScreen">
+        <div class="task-card">
+            <div class="eyebrow">Секретное поручение</div>
+
+            <div class="progress-text" id="progressText">
+                Задание 1 из 5
+            </div>
+
+            <div class="progress">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+
+            <h1 id="taskTitle">Задание №1</h1>
+
+            <div class="question" id="question"></div>
+
+            <input
+                class="task-input"
+                id="answer"
+                type="text"
+                placeholder="Ваш ответ..."
+                autocomplete="off"
+            >
+
+            <div class="feedback" id="feedback"></div>
+
+            <button class="action" id="check">
+                Проверить ответ
+            </button>
+
+            <button class="action hidden" id="next">
+                Следующее задание →
+            </button>
         </div>
-        <div class="feedback" id="finalFeedback" aria-live="polite"></div>
-        <a class="video-link hidden" id="videoLink" href="https://www.youtube.com/" target="_blank" rel="noopener">Посмотреть видеопоздравление</a>
-      </div>
-    </div>
-  </section>
+    </section>
+
+    <!-- ФИНАЛ -->
+    <section class="screen hidden" id="finalScreen">
+        <div class="task-card">
+            <div class="eyebrow">Поручение выполнено</div>
+
+            <h1>Вы справились! 🎄</h1>
+
+            <p class="lead">
+                Все пять заданий позади. Помощник Деда Мороза
+                благодарит вас за помощь!
+            </p>
+
+            <p class="lead">
+                Вот полный секретный ключ:
+            </p>
+
+            <div class="key-fragment" id="fullKey">
+                WINTER2027
+            </div>
+
+            <p class="lead">
+                Введите его, чтобы получить видеопоздравление.
+            </p>
+
+            <input
+                class="task-input"
+                id="keyInput"
+                type="text"
+                placeholder="Введите ключ..."
+                autocomplete="off"
+            >
+
+            <div class="feedback" id="finalFeedback"></div>
+
+            <button class="action" id="unlock">
+                Проверить ключ
+            </button>
+
+            <button class="action hidden" id="videoButton">
+                Получить видео 🎬
+            </button>
+        </div>
+    </section>
+
+    <!-- СТРАНИЦА С ВИДЕО -->
+    <section class="screen hidden" id="videoScreen">
+        <div class="task-card">
+            <div class="eyebrow">Особенное поздравление</div>
+
+            <h1>С Новым годом! 🎄</h1>
+
+            <p class="lead">
+                Вы справились со всеми заданиями!
+                А теперь время для поздравления.
+            </p>
+
+            <div class="video-box">
+                <video
+                    id="greetingVideo"
+                    controls
+                    playsinline
+                    preload="metadata"
+                >
+                    <source src="1000160148.mp4" type="video/mp4">
+                    Ваш браузер не поддерживает воспроизведение видео.
+                </video>
+            </div>
+
+            <button class="action" id="backToQuest">
+                ← Вернуться к квесту
+            </button>
+        </div>
+    </section>
+
 </main>
+
 <script>
-const SECRET_KEY = "WINTER2027"; // 10 символов
-const VIDEO_URL = "https://www.youtube.com/"; // ЗАМЕНИ на ссылку своего видеопоздравления
+const SECRET_KEY = "WINTER2027";
 
 const tasks = [
-  {
-    question: "Зимой и летом одним цветом, а под Новый год вся в огнях. Что это?",
-    answers: ["ёлка", "елка", "ель", "ёлочка", "елочка"],
-    joke: "Спасибо! Ёлка на месте, гирлянда горит, а кот пока её не уронил. Пока. 🎄"
-  },
-  {
-    question: "Не снег и не лёд, а серебром деревья уберёт. Что это?",
-    answers: ["иней", "изморозь"],
-    joke: "Верно! Мороз так старался украсить деревья, что просит передать: «Заметили, спасибо!» ❄️"
-  },
-  {
-    question: '<div class="equation">❄️ + ❄️ + ❄️ = 45<br>🍊 + 🍊 = 20<br>🍊 + ❄️ × 🍊 = ?</div>',
-    answers: ["160"],
-    joke: "Точно! С такими расчётами вас можно брать главным математиком Северного полюса. 🍊"
-  },
-  {
-    question: '<div class="equation">🔔 + 🔔 + 🔔 = 24<br>🎁 + 🎁 = 10<br>🎁 + 🔔 × 🎁 = ?</div>',
-    answers: ["45"],
-    joke: "Есть! Даже колокольчики зазвенели от радости. 🔔"
-  },
-  {
-    question: "Из комочков он слеплён, вместо носа у него морковка. Кто это?",
-    answers: ["снеговик", "снежная баба", "снеговичок"],
-    joke: "Идеально! Все задания выполнены. Пора возвращаться к Деду Морозу с хорошими новостями! 🎅"
-  }
+    {
+        title: "Задание №1",
+        question: "Зимой и летом одним цветом, а под Новый год вся в огнях. Что это?",
+        answers: ["ёлка", "елка", "ель", "ёлочка", "елочка"],
+        joke: "Верно! Даже ёлка удивилась, что её так быстро разгадали. 🎄"
+    },
+    {
+        title: "Задание №2",
+        question: "Не снег и не лёд, а серебром деревья уберёт. Что это?",
+        answers: ["иней", "изморозь"],
+        joke: "Правильно! Кажется, вы разбираетесь в зимних украшениях природы. ❄️"
+    },
+    {
+        title: "Задание №3",
+        question:
+            "❄️ + ❄️ + ❄️ = 45<br>" +
+            "🍊 + 🍊 = 20<br>" +
+            "🍊 + ❄️ × 🍊 = ?",
+        answers: ["160"],
+        joke: "Отлично! Снеговик уже попросил вас помочь ему с математикой."
+    },
+    {
+        title: "Задание №4",
+        question:
+            "🔔 + 🔔 + 🔔 = 24<br>" +
+            "🎁 + 🎁 = 10<br>" +
+            "🎁 + 🔔 × 🎁 = ?",
+        answers: ["45"],
+        joke: "Есть! Подарки посчитаны, колокольчики на месте. 🔔"
+    },
+    {
+        title: "Задание №5",
+        question: "Из комочков он слеплён, вместо носа у него морковка. Кто это?",
+        answers: ["снеговик", "снежная баба", "снеговичок"],
+        joke: "Последнее задание выполнено! Снеговик передаёт вам снежный привет. ☃️"
+    }
 ];
 
-const jokesWrong = [
-  "Почти! Но мой список дел пока не стал короче. Попробуйте ещё раз.",
-  "Хм… кажется, даже северный олень задумался. Проверьте ответ ещё раз!",
-  "Не совсем. Не сдаёмся — Дед Мороз на нас рассчитывает!"
+const screens = [
+    "intro",
+    "letterScreen",
+    "taskScreen",
+    "finalScreen",
+    "videoScreen"
 ];
-let current = 0;
-let solved = false;
 
-const screens = ["intro","letterScreen","taskScreen","finalScreen"];
+let currentTask = 0;
+let completed = false;
+
 function showScreen(id) {
-  screens.forEach(s => document.getElementById(s).classList.toggle("hidden", s !== id));
+    screens.forEach(screen => {
+        document.getElementById(screen).classList.add("hidden");
+    });
+
+    document.getElementById(id).classList.remove("hidden");
 }
+
 function renderTask() {
-  solved = false;
-  const t = tasks[current];
-  document.getElementById("taskCounter").textContent = `Задание ${current+1} из ${tasks.length}`;
-  document.getElementById("progressText").textContent = `${current} из ${tasks.length} выполнено`;
-  document.getElementById("progressFill").style.width = `${current/tasks.length*100}%`;
-  document.getElementById("question").innerHTML = t.question;
-  document.getElementById("answer").value = "";
-  document.getElementById("answer").disabled = false;
-  document.getElementById("feedback").textContent = "";
-  document.getElementById("fragment").classList.add("hidden");
-  document.getElementById("keyCaption").classList.add("hidden");
-  document.getElementById("next").classList.add("hidden");
-  document.getElementById("check").disabled = false;
-  document.getElementById("answer").focus();
+    const task = tasks[currentTask];
+
+    completed = false;
+
+    document.getElementById("taskTitle").textContent = task.title;
+    document.getElementById("question").innerHTML = task.question;
+    document.getElementById("answer").value = "";
+    document.getElementById("feedback").textContent = "";
+
+    document.getElementById("progressText").textContent =
+        `Задание ${currentTask + 1} из ${tasks.length}`;
+
+    document.getElementById("progressFill").style.width =
+        `${(currentTask / tasks.length) * 100}%`;
+
+    document.getElementById("check").classList.remove("hidden");
+    document.getElementById("next").classList.add("hidden");
+
+    document.getElementById("answer").disabled = false;
 }
+
 function checkAnswer() {
-  if (solved) return;
-  const value = document.getElementById("answer").value.trim().toLocaleLowerCase("ru-RU").replace(/[.!?]+$/g,"");
-  const accepted = tasks[current].answers.map(x => x.toLocaleLowerCase("ru-RU"));
-  if (!accepted.includes(value)) {
-    document.getElementById("feedback").textContent = jokesWrong[Math.floor(Math.random()*jokesWrong.length)];
-    return;
-  }
-  solved = true;
-  document.getElementById("answer").disabled = true;
-  document.getElementById("check").disabled = true;
-  const count = Math.min((current+1)*2, SECRET_KEY.length);
-  const fragment = SECRET_KEY.slice(0,count);
-  document.getElementById("feedback").textContent = tasks[current].joke;
-  document.getElementById("fragment").textContent = fragment;
-  document.getElementById("fragment").classList.remove("hidden");
-  document.getElementById("keyCaption").classList.remove("hidden");
-  document.getElementById("progressText").textContent = `${current+1} из ${tasks.length} выполнено`;
-  document.getElementById("progressFill").style.width = `${(current+1)/tasks.length*100}%`;
-  document.getElementById("next").textContent = current === tasks.length-1 ? "Получить полный ключ" : "Следующее задание";
-  document.getElementById("next").classList.remove("hidden");
+    if (completed) return;
+
+    const input = document.getElementById("answer");
+    const answer = input.value.trim().toLowerCase().replace(/\s+/g, " ");
+
+    const task = tasks[currentTask];
+
+    if (task.answers.includes(answer)) {
+        completed = true;
+
+        document.getElementById("feedback").textContent =
+            task.joke + " Фрагмент ключа: " +
+            SECRET_KEY.slice(0, (currentTask + 1) * 2);
+
+        document.getElementById("progressFill").style.width =
+            `${((currentTask + 1) / tasks.length) * 100}%`;
+
+        document.getElementById("check").classList.add("hidden");
+        document.getElementById("next").classList.remove("hidden");
+
+        input.disabled = true;
+    } else {
+        document.getElementById("feedback").textContent =
+            "Хм… Кажется, помощник Деда Мороза ожидал другой ответ. Попробуйте ещё раз!";
+    }
 }
-document.getElementById("openEnvelope").addEventListener("click", () => showScreen("letterScreen"));
-document.getElementById("accept").addEventListener("click", () => { current = 0; showScreen("taskScreen"); renderTask(); });
-document.getElementById("check").addEventListener("click", checkAnswer);
-document.getElementById("answer").addEventListener("keydown", e => { if(e.key === "Enter") checkAnswer(); });
-document.getElementById("next").addEventListener("click", () => {
-  if (current < tasks.length-1) { current++; renderTask(); }
-  else {
-    document.getElementById("fullKey").textContent = SECRET_KEY;
-    showScreen("finalScreen");
-  }
-});
-document.getElementById("unlock").addEventListener("click", () => {
-  const entered = document.getElementById("keyInput").value.trim().toUpperCase();
-  if (entered === SECRET_KEY) {
-    document.getElementById("finalFeedback").textContent = "Ключ подошёл! Приятного просмотра!";
-    document.getElementById("videoLink").href = VIDEO_URL;
-    document.getElementById("videoLink").classList.remove("hidden");
-  } else {
-    document.getElementById("finalFeedback").textContent = "Кажется, в ключе опечатка. Посмотрите на полный ключ выше.";
-  }
-});
-document.getElementById("keyInput").addEventListener("keydown", e => {
-  if(e.key === "Enter") document.getElementById("unlock").click();
+
+document.getElementById("openEnvelope").addEventListener("click", () => {
+    showScreen("letterScreen");
 });
 
-// Decorative snowfall
-const snow = document.getElementById("snow");
-for (let i=0; i<34; i++) {
-  const f = document.createElement("span");
-  f.className = "flake";
-  f.textContent = "❄";
-  f.style.left = Math.random()*100 + "%";
-  f.style.fontSize = (8 + Math.random()*13) + "px";
-  f.style.animationDuration = (8 + Math.random()*13) + "s";
-  f.style.animationDelay = (-Math.random()*18) + "s";
-  snow.appendChild(f);
+document.getElementById("accept").addEventListener("click", () => {
+    currentTask = 0;
+    renderTask();
+    showScreen("taskScreen");
+});
+
+document.getElementById("check").addEventListener("click", checkAnswer);
+
+document.getElementById("answer").addEventListener("keydown", event => {
+    if (event.key === "Enter") {
+        checkAnswer();
+    }
+});
+
+document.getElementById("next").addEventListener("click", () => {
+    currentTask++;
+
+    if (currentTask < tasks.length) {
+        renderTask();
+    } else {
+        showScreen("finalScreen");
+    }
+});
+
+document.getElementById("unlock").addEventListener("click", () => {
+    const entered = document
+        .getElementById("keyInput")
+        .value
+        .trim()
+        .toUpperCase();
+
+    if (entered === SECRET_KEY) {
+        document.getElementById("finalFeedback").textContent =
+            "Ключ подошёл! Приятного просмотра!";
+
+        document.getElementById("videoButton").classList.remove("hidden");
+    } else {
+        document.getElementById("finalFeedback").textContent =
+            "Кажется, в ключе опечатка. Проверьте его ещё раз.";
+    }
+});
+
+document.getElementById("keyInput").addEventListener("keydown", event => {
+    if (event.key === "Enter") {
+        document.getElementById("unlock").click();
+    }
+});
+
+document.getElementById("videoButton").addEventListener("click", () => {
+    showScreen("videoScreen");
+});
+
+document.getElementById("backToQuest").addEventListener("click", () => {
+    document.getElementById("greetingVideo").pause();
+    showScreen("finalScreen");
+});
+
+// Снег
+function createSnowflake() {
+    const snow = document.createElement("div");
+
+    snow.className = "snow";
+    snow.textContent = Math.random() > 0.5 ? "❄" : "•";
+
+    snow.style.left = Math.random() * 100 + "vw";
+    snow.style.fontSize = (Math.random() * 12 + 8) + "px";
+    snow.style.opacity = Math.random() * 0.7 + 0.3;
+    snow.style.animationDuration = (Math.random() * 8 + 6) + "s";
+
+    document.body.appendChild(snow);
+
+    setTimeout(() => {
+        snow.remove();
+    }, 15000);
 }
+
+setInterval(createSnowflake, 300);
 </script>
+
 </body>
 </html>
